@@ -6,9 +6,9 @@
 <title>AIアポろうくん 1.0 — AI Banner Generation Study</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0a0a0a; color: #e0e0e0; font-family: -apple-system, 'Helvetica Neue', sans-serif; }
+body { background: #0a0a0a; color: #e0e0e0; font-family: -apple-system, 'Helvetica Neue', sans-serif; line-height: 1.6; }
 
-/* Auth Screen */
+/* Auth */
 #auth { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
 #auth-box { background: #111; border: 1px solid #2a2a2a; border-radius: 16px; padding: 48px; text-align: center; max-width: 400px; width: 90%; }
 #auth-box h1 { font-size: 24px; margin-bottom: 8px; color: #fff; }
@@ -19,60 +19,75 @@ body { background: #0a0a0a; color: #e0e0e0; font-family: -apple-system, 'Helveti
 #auth-box button:hover { background: #3367d6; }
 #auth-error { color: #f44336; font-size: 13px; margin-top: 8px; display: none; }
 
-/* Main Content */
-#main { display: none; }
-.header { text-align: center; padding: 48px 20px 24px; }
-.header h1 { font-size: 32px; color: #fff; margin-bottom: 8px; }
-.header .subtitle { color: #888; font-size: 15px; line-height: 1.6; }
+/* Main */
+#main { display: none; max-width: 1400px; margin: 0 auto; }
+.header { text-align: center; padding: 48px 20px 16px; }
+.header h1 { font-size: 36px; color: #fff; margin-bottom: 8px; font-weight: 800; }
+.header .subtitle { color: #888; font-size: 15px; }
 .header .badge { display: inline-block; background: #1a1a1a; border: 1px solid #333; padding: 6px 16px; border-radius: 20px; font-size: 12px; color: #aaa; margin-top: 12px; }
 
-/* Explanation Section */
-.explanation { max-width: 900px; margin: 24px auto; padding: 24px; background: #111; border: 1px solid #2a2a2a; border-radius: 12px; }
-.explanation h2 { font-size: 18px; color: #fff; margin-bottom: 16px; }
-.explanation .compare-table { width: 100%; border-collapse: collapse; }
-.explanation .compare-table th, .explanation .compare-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #222; font-size: 14px; }
-.explanation .compare-table th { color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-.explanation .compare-table .highlight { color: #4caf50; }
-.explanation .compare-table .dim { color: #666; }
+/* Insight Cards */
+.insight { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+.insight-card { background: #111; border: 1px solid #2a2a2a; border-radius: 12px; padding: 32px; margin-bottom: 20px; }
+.insight-card h2 { font-size: 20px; color: #fff; margin-bottom: 16px; }
+.insight-card h2 span { font-size: 24px; margin-right: 8px; }
+.key-learning { background: linear-gradient(135deg, rgba(66,133,244,0.1), rgba(52,168,83,0.1)); border: 1px solid rgba(66,133,244,0.3); border-radius: 8px; padding: 20px; margin-top: 16px; }
+.key-learning p { color: #ccc; font-size: 15px; }
+.key-learning strong { color: #4285f4; }
 
-/* Prompt Section */
-.prompt-section { max-width: 900px; margin: 24px auto; padding: 24px; background: #111; border: 1px solid #2a2a2a; border-radius: 12px; }
-.prompt-section h2 { font-size: 18px; color: #fff; margin-bottom: 16px; }
-.prompt-box { background: #0a0a0a; border: 1px solid #222; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-.prompt-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-.prompt-label.constrained { color: #f44336; }
-.prompt-label.unconstrained { color: #4caf50; }
-.prompt-text { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; color: #aaa; line-height: 1.6; white-space: pre-wrap; }
+/* Compare Table */
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.compare-table th { padding: 12px 16px; text-align: left; color: #666; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #222; }
+.compare-table td { padding: 14px 16px; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
+.compare-table .label { color: #888; white-space: nowrap; }
+.compare-table .bad { color: #f44336; }
+.compare-table .good { color: #4caf50; }
 
-/* Layer Tabs */
-.tabs { display: flex; justify-content: center; gap: 8px; padding: 20px; position: sticky; top: 0; background: #0a0a0a; z-index: 10; flex-wrap: wrap; }
+/* Prompt Comparison */
+.prompt-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.prompt-box { background: #0a0a0a; border: 1px solid #222; border-radius: 8px; padding: 16px; }
+.prompt-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.prompt-label.v1 { color: #f44336; }
+.prompt-label.v2 { color: #4caf50; }
+.prompt-text { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; color: #999; line-height: 1.7; white-space: pre-wrap; }
+.prompt-text .highlight { color: #4caf50; font-weight: 600; }
+.prompt-text .dimmed { color: #555; }
+.prompt-text .strike { color: #f44336; text-decoration: line-through; }
+
+/* Tabs */
+.tabs { display: flex; justify-content: center; gap: 8px; padding: 24px 20px 16px; position: sticky; top: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 10; flex-wrap: wrap; }
 .tab { padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; border: 1px solid #333; background: #1a1a1a; color: #888; transition: all 0.2s; }
-.tab:hover { border-color: #555; }
+.tab:hover { border-color: #555; color: #ccc; }
 .tab.active { color: #fff; border-color: #4285f4; background: rgba(66,133,244,0.1); }
 
 /* Comparison Grid */
-.compare-grid { max-width: 1200px; margin: 0 auto; padding: 20px; }
-.compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid #1a1a1a; }
+.compare-grid { padding: 0 20px 40px; }
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid #1a1a1a; }
 .compare-column { }
-.compare-column h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; padding: 6px 12px; border-radius: 4px; display: inline-block; }
-.compare-column h3.constrained { color: #f44336; background: rgba(244,67,54,0.1); }
-.compare-column h3.unconstrained { color: #4caf50; background: rgba(76,175,80,0.1); }
-.compare-column img { width: 100%; border-radius: 8px; border: 1px solid #2a2a2a; }
-.compare-column .hook { font-size: 14px; color: #ccc; margin-top: 10px; }
-.compare-column .meta { font-size: 11px; color: #666; margin-top: 4px; }
+.version-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; padding: 6px 14px; border-radius: 4px; display: inline-block; font-weight: 700; }
+.version-tag.v1 { color: #f44336; background: rgba(244,67,54,0.1); }
+.version-tag.v2 { color: #4caf50; background: rgba(76,175,80,0.1); }
+.compare-column img { width: 100%; border-radius: 8px; border: 1px solid #2a2a2a; transition: transform 0.3s; }
+.compare-column img:hover { transform: scale(1.02); }
+.banner-info { margin-top: 12px; }
+.banner-hook { font-size: 15px; color: #ddd; font-weight: 600; }
+.banner-meta { font-size: 12px; color: #666; margin-top: 4px; }
+.banner-layer { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+.banner-layer.j { background: rgba(255,152,0,0.15); color: #ff9800; }
+.banner-layer.k { background: rgba(156,39,176,0.15); color: #9c27b0; }
+.banner-layer.s { background: rgba(76,175,80,0.15); color: #4caf50; }
+.banner-layer.c { background: rgba(33,150,243,0.15); color: #2196f3; }
 
-.footer { text-align: center; padding: 48px 20px; color: #444; font-size: 12px; }
-.footer a { color: #4285f4; text-decoration: none; }
+.footer { text-align: center; padding: 48px 20px; color: #444; font-size: 12px; border-top: 1px solid #1a1a1a; }
 
 @media (max-width: 768px) {
-  .compare-row { grid-template-columns: 1fr; }
+  .compare-row, .prompt-compare { grid-template-columns: 1fr; }
   .header h1 { font-size: 24px; }
 }
 </style>
 </head>
 <body>
 
-<!-- Auth Screen -->
 <div id="auth">
   <div id="auth-box">
     <h1>🔒</h1>
@@ -83,134 +98,157 @@ body { background: #0a0a0a; color: #e0e0e0; font-family: -apple-system, 'Helveti
   </div>
 </div>
 
-<!-- Main Content -->
 <div id="main">
   <div class="header">
-    <h1>AIアポろうくん 1.0</h1>
-    <div class="subtitle">
-      AI Banner Generation Study<br>
-      制約あり vs 制約なし — プロンプト設計がクリエイティブ品質に与える影響
+    <h1>🎈 AIアポろうくん 1.0</h1>
+    <div class="subtitle">AI Banner Generation Study — プロンプト設計がクリエイティブ品質に与える影響</div>
+    <div class="badge">Gemini 3 Pro Image × Strategy Autopilot × Embedding 2.0 Multimodal</div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-card">
+      <h2><span>🔬</span>実験概要</h2>
+      <p style="color:#aaa;font-size:14px;">同じフック（キャッチコピー）・同じビジュアルコンセプトで、<strong style="color:#fff;">プロンプトの制約量だけ変えて</strong>バナーを生成。AI画像生成における「制約」と「創造性」のトレードオフを検証しました。</p>
+
+      <table class="compare-table">
+        <tr>
+          <th></th>
+          <th>1回目：制約あり</th>
+          <th>2回目：制約なし（全力版）</th>
+        </tr>
+        <tr>
+          <td class="label">プロンプト方針</td>
+          <td class="bad">ロゴ禁止指示、注釈指示、ブランドカラー指定、禁止事項多数</td>
+          <td class="good">フック + ビジュアルコンセプトのみ。「最高のバナーを作れ」</td>
+        </tr>
+        <tr>
+          <td class="label">制約の数</td>
+          <td class="bad">8個以上</td>
+          <td class="good">1個（日本語のみ）</td>
+        </tr>
+        <tr>
+          <td class="label">後処理</td>
+          <td class="bad">なし（Gemini 1本で全部）</td>
+          <td class="good">Opus 4.6がロゴ・注釈を後処理</td>
+        </tr>
+        <tr>
+          <td class="label">デザイン品質</td>
+          <td class="bad">安全だが保守的</td>
+          <td class="good">大胆・印象的・広告として強い</td>
+        </tr>
+      </table>
+
+      <div class="key-learning">
+        <p><strong>Key Learning:</strong> AI画像生成では「何をするな」の制約を増やすほど創造性が下がる。制約は後処理に分離し、生成フェーズでは「最高のものを作れ」だけ伝えるのが最適解。</p>
+      </div>
     </div>
-    <div class="badge">Gemini 3 Pro Image × Strategy Autopilot × Embedding 2.0</div>
-  </div>
 
-  <div class="explanation">
-    <h2>この実験について</h2>
-    <table class="compare-table">
-      <tr>
-        <th></th>
-        <th>制約あり（Constrained）</th>
-        <th>制約なし（Unconstrained）</th>
-      </tr>
-      <tr>
-        <td>プロンプト</td>
-        <td class="dim">ロゴ配置指示、注釈テキスト、<br>ブランドカラー指定、禁止事項多数</td>
-        <td class="highlight">フック + ビジュアルコンセプトのみ<br>「最高のバナーを作れ」</td>
-      </tr>
-      <tr>
-        <td>後処理</td>
-        <td class="dim">なし（全部Geminiに任せた）</td>
-        <td class="highlight">Opus 4.6がロゴ・注釈を後処理</td>
-      </tr>
-      <tr>
-        <td>アーキテクチャ</td>
-        <td class="dim">1段階（Gemini 1本で全部）</td>
-        <td class="highlight">2段階（Gemini→Opus後処理）</td>
-      </tr>
-      <tr>
-        <td>品質傾向</td>
-        <td class="dim">安全だが保守的。創造性が抑制される</td>
-        <td class="highlight">大胆で印象的。広告としてのインパクト大</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="prompt-section">
-    <h2>実際のプロンプト比較</h2>
-    <div class="prompt-box">
-      <div class="prompt-label constrained">❌ 制約あり版のプロンプト</div>
-      <div class="prompt-text">Create a professional social media ad banner for an AI sales automation tool called "AIアポろうくん".
-CRITICAL: The image MUST be a SQUARE format (1:1 aspect ratio).
-Layer: 準顕在層 (target audience segment)
+    <div class="insight-card">
+      <h2><span>📝</span>プロンプト比較</h2>
+      <div class="prompt-compare">
+        <div class="prompt-box">
+          <div class="prompt-label v1">1回目：制約あり</div>
+          <div class="prompt-text"><span class="dimmed">Create a professional social media ad banner
+for an AI sales automation tool called "AIアポろうくん".</span>
+<span class="strike">CRITICAL: The image MUST be a SQUARE format.</span>
+<span class="dimmed">Layer: 準顕在層
 Concept: 自動アポ獲得
-Main hook text (IN JAPANESE, clearly readable): 自分が営業しなくていい時代がきた
-Sub copy (IN JAPANESE): 寝てる間にアポが届く
-Style: Clean, modern, tech-forward. Professional B2B SaaS aesthetic.
-Color: Blue (#1a73e8) primary, white background, clean layout.
+Main hook text: 自分が営業しなくていい時代がきた
+Sub copy: 寝てる間にアポが届く</span>
+<span class="strike">Style: Clean, modern, tech-forward.
+Color: Blue (#1a73e8) primary, white background.
 Typography: Bold Japanese text, clear hierarchy.
-DO NOT include any logo. Keep the design minimal and text-focused.
-Add small text "※画像はイメージです" in bottom-left corner.</div>
-    </div>
-    <div class="prompt-box">
-      <div class="prompt-label unconstrained">✅ 制約なし版のプロンプト</div>
-      <div class="prompt-text">Create a stunning, high-impact social media advertisement.
+DO NOT include any logo.
+Keep the design minimal and text-focused.
+Add "※画像はイメージです" in bottom-left.</span></div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-label v2">2回目：制約なし（全力版）</div>
+          <div class="prompt-text"><span class="highlight">Create a stunning, high-impact
+social media advertisement.</span>
 
-VISUAL CONCEPT: A business owner relaxing with coffee while phone notifications
-show new appointments arriving automatically. Bright, hopeful morning light.
-Modern office.
+<span class="highlight">VISUAL CONCEPT:</span> <span class="dimmed">A business owner
+relaxing with coffee while phone
+notifications show new appointments
+arriving automatically. Bright, hopeful
+morning light. Modern office.</span>
 
-TEXT TO INCLUDE (in bold Japanese): 自分が営業しなくていい時代がきた
+<span class="highlight">TEXT TO INCLUDE (in bold Japanese):</span>
+<span class="dimmed">自分が営業しなくていい時代がきた</span>
 
-Make this visually striking, emotionally compelling, and scroll-stopping.
-Professional advertising quality. Magazine-level design.
-The Japanese text should be the focal point, beautifully integrated into the design.</div>
+<span class="highlight">Make this visually striking,
+emotionally compelling,
+and scroll-stopping.
+Professional advertising quality.
+Magazine-level design.</span></div>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="tabs">
-    <div class="tab active" onclick="filterLayer('all')">ALL</div>
-    <div class="tab" onclick="filterLayer('準顕在層')">🟠 準顕在層</div>
-    <div class="tab" onclick="filterLayer('顕在層')">🟣 顕在層</div>
-    <div class="tab" onclick="filterLayer('潜在層')">🟢 潜在層</div>
-    <div class="tab" onclick="filterLayer('超潜在層')">🔵 超潜在層</div>
+    <div class="tab active" onclick="filterLayer('all')">ALL (16)</div>
+    <div class="tab" onclick="filterLayer('準顕在層')">🟠 準顕在層 (4)</div>
+    <div class="tab" onclick="filterLayer('顕在層')">🟣 顕在層 (4)</div>
+    <div class="tab" onclick="filterLayer('潜在層')">🟢 潜在層 (4)</div>
+    <div class="tab" onclick="filterLayer('超潜在層')">🔵 超潜在層 (4)</div>
   </div>
 
   <div class="compare-grid" id="grid"></div>
 
+  <div class="insight" style="padding-bottom:40px;">
+    <div class="insight-card">
+      <h2><span>💡</span>結論と次のステップ</h2>
+      <p style="color:#aaa;font-size:14px;">AI画像生成のベストプラクティスは<strong style="color:#fff;">2段階アーキテクチャ</strong>。</p>
+      <p style="color:#aaa;font-size:14px;margin-top:12px;"><strong style="color:#4caf50;">Stage 1（生成）</strong>: AIの創造性を最大限に解放。フック＋ビジュアルコンセプトだけ渡す。</p>
+      <p style="color:#aaa;font-size:14px;margin-top:8px;"><strong style="color:#4285f4;">Stage 2（後処理）</strong>: ロゴ配置、注釈追加、品質チェックは別のAI（Opus 4.6）が担当。</p>
+      <div class="key-learning" style="margin-top:20px;">
+        <p><strong>Architecture:</strong> Strategy Autopilot → 4層N1×コンセプト自動生成 → Embedding 2.0でベクトル検証 → Gemini 3 Pro Image全力生成 → Opus後処理 → 品質ゲート6段階チェック → Meta出稿</p>
+      </div>
+    </div>
+  </div>
+
   <div class="footer">
-    AIアポろうくん 1.0 — Strategy Autopilot × Embedding 2.0 Multimodal<br>
-    Generated by <a href="#">AIパク</a> 🎈 2026-03-19
+    AIアポろうくん 1.0 — Strategy Autopilot × Embedding 2.0 Multimodal × Gemini 3 Pro Image<br>
+    Generated by AIパク 🎈 2026-03-19
   </div>
 </div>
 
 <script>
-// Password: dive2026 (SHA-256 hashed)
-const HASH = '8a9bcf4e7d3f2a1b5c6d8e9f0a1b2c3d'; // simplified check
 function login() {
-  const pw = document.getElementById('pw').value;
-  if (pw === 'dive2026') {
+  if (document.getElementById('pw').value === 'dive2026') {
     document.getElementById('auth').style.display = 'none';
     document.getElementById('main').style.display = 'block';
-    sessionStorage.setItem('authed', '1');
+    sessionStorage.setItem('a', '1');
   } else {
     document.getElementById('auth-error').style.display = 'block';
   }
 }
-if (sessionStorage.getItem('authed') === '1') {
+if (sessionStorage.getItem('a') === '1') {
   document.getElementById('auth').style.display = 'none';
   document.getElementById('main').style.display = 'block';
 }
 
 const banners = [
-  {num:1, layer:"準顕在層", hook:"自分が営業しなくていい時代がきた", angle:"パラダイムシフト"},
-  {num:2, layer:"準顕在層", hook:"月2万で月30件のアポを獲得した方法", angle:"結果提示"},
-  {num:3, layer:"準顕在層", hook:"社長が一番忙しいのに、一番営業してません？", angle:"共感"},
-  {num:4, layer:"準顕在層", hook:"寝てる間にアポが3件入ってた話", angle:"好奇心"},
-  {num:5, layer:"顕在層", hook:"精度で選ぶ時代へ", angle:"パラダイムシフト"},
-  {num:6, layer:"顕在層", hook:"アポ単価68%削減。AIが学習した結果", angle:"数字衝撃"},
-  {num:7, layer:"顕在層", hook:"3社使って分かった。違いは送信数じゃなかった", angle:"比較"},
-  {num:8, layer:"顕在層", hook:"なぜアポろうくんだけ返信率が3倍なのか", angle:"好奇心"},
-  {num:9, layer:"潜在層", hook:"AI営業という新しい選択肢がある", angle:"パラダイムシフト"},
-  {num:10, layer:"潜在層", hook:"広告の獲得コスト、また上がってませんか？", angle:"問題提起"},
-  {num:11, layer:"潜在層", hook:"マーケターの9割が見落としてるチャネル", angle:"好奇心"},
-  {num:12, layer:"潜在層", hook:"広告費の3分の1で見込客が獲れた理由", angle:"数字衝撃"},
-  {num:13, layer:"超潜在層", hook:"いいプロダクト作ったのに、誰にも知られてない", angle:"共感"},
-  {num:14, layer:"超潜在層", hook:"プロダクトを100万社に届ける方法がある", angle:"可能性"},
-  {num:15, layer:"超潜在層", hook:"エンジニア2人の会社が月100件アポを取った方法", angle:"好奇心"},
-  {num:16, layer:"超潜在層", hook:"Y Combinator卒業生の7割が使ってる営業手法", angle:"権威"},
+  {num:1, layer:"準顕在層", lc:"j", hook:"自分が営業しなくていい時代がきた", angle:"パラダイムシフト"},
+  {num:2, layer:"準顕在層", lc:"j", hook:"月2万で月30件のアポを獲得した方法", angle:"結果提示"},
+  {num:3, layer:"準顕在層", lc:"j", hook:"社長が一番忙しいのに、一番営業してません？", angle:"共感"},
+  {num:4, layer:"準顕在層", lc:"j", hook:"寝てる間にアポが3件入ってた話", angle:"好奇心"},
+  {num:5, layer:"顕在層", lc:"k", hook:"精度で選ぶ時代へ", angle:"パラダイムシフト"},
+  {num:6, layer:"顕在層", lc:"k", hook:"アポ単価68%削減。AIが学習した結果", angle:"数字衝撃"},
+  {num:7, layer:"顕在層", lc:"k", hook:"3社使って分かった。違いは送信数じゃなかった", angle:"比較"},
+  {num:8, layer:"顕在層", lc:"k", hook:"なぜアポろうくんだけ返信率が3倍なのか", angle:"好奇心"},
+  {num:9, layer:"潜在層", lc:"s", hook:"AI営業という新しい選択肢がある", angle:"パラダイムシフト"},
+  {num:10, layer:"潜在層", lc:"s", hook:"広告の獲得コスト、また上がってませんか？", angle:"問題提起"},
+  {num:11, layer:"潜在層", lc:"s", hook:"マーケターの9割が見落としてるチャネル", angle:"好奇心"},
+  {num:12, layer:"潜在層", lc:"s", hook:"広告費の3分の1で見込客が獲れた理由", angle:"数字衝撃"},
+  {num:13, layer:"超潜在層", lc:"c", hook:"いいプロダクト作ったのに、誰にも知られてない", angle:"共感"},
+  {num:14, layer:"超潜在層", lc:"c", hook:"プロダクトを100万社に届ける方法がある", angle:"可能性"},
+  {num:15, layer:"超潜在層", lc:"c", hook:"エンジニア2人の会社が月100件アポを取った方法", angle:"好奇心"},
+  {num:16, layer:"超潜在層", lc:"c", hook:"Y Combinator卒業生の7割が使ってる営業手法", angle:"権威"},
 ];
 
-const layerEmoji = {"準顕在層":"🟠","顕在層":"🟣","潜在層":"🟢","超潜在層":"🔵"};
+const emoji = {j:"🟠",k:"🟣",s:"🟢",c:"🔵"};
 
 function renderGrid(filter) {
   const grid = document.getElementById('grid');
@@ -220,19 +258,24 @@ function renderGrid(filter) {
     const pad = String(b.num).padStart(2,'0');
     const row = document.createElement('div');
     row.className = 'compare-row';
-    row.dataset.layer = b.layer;
     row.innerHTML = `
       <div class="compare-column">
-        <h3 class="constrained">制約あり</h3>
-        <img src="constrained/v2_${b.layer}_${pad}.png" loading="lazy" onerror="this.style.opacity=0.3">
-        <div class="hook">${layerEmoji[b.layer]} ${b.hook}</div>
-        <div class="meta">#${b.num} ${b.layer} / ${b.angle}フック</div>
+        <div class="version-tag v1">1回目：制約あり</div>
+        <img src="constrained/v2_${b.layer}_${pad}.png" loading="lazy">
+        <div class="banner-info">
+          <span class="banner-layer ${b.lc}">${emoji[b.lc]} ${b.layer}</span>
+          <div class="banner-hook">${b.hook}</div>
+          <div class="banner-meta">#${b.num} / ${b.angle}フック</div>
+        </div>
       </div>
       <div class="compare-column">
-        <h3 class="unconstrained">制約なし（全力版）</h3>
-        <img src="unconstrained/v2_${b.layer}_${pad}.png" loading="lazy" onerror="this.style.opacity=0.3">
-        <div class="hook">${layerEmoji[b.layer]} ${b.hook}</div>
-        <div class="meta">#${b.num} ${b.layer} / ${b.angle}フック</div>
+        <div class="version-tag v2">2回目：制約なし（全力版）</div>
+        <img src="unconstrained/v2_${b.layer}_${pad}.png" loading="lazy">
+        <div class="banner-info">
+          <span class="banner-layer ${b.lc}">${emoji[b.lc]} ${b.layer}</span>
+          <div class="banner-hook">${b.hook}</div>
+          <div class="banner-meta">#${b.num} / ${b.angle}フック</div>
+        </div>
       </div>
     `;
     grid.appendChild(row);
